@@ -1,3 +1,5 @@
+// Изменено в форке «engraving CRM» (на основе today CRM, AGPL-3.0-only): кнопки на карточке больше не блокируют
+// начало переноса; после переноса их щелчок не срабатывает (см. board-drag.js).
 import { customValuesOf } from './json.js';
 import { money } from './money.js';
 import { t, intlLocale } from './i18n.js';
@@ -86,9 +88,9 @@ export function taskCounters(deal) {
 }
 
 // теги карточки: своей строкой, компактные плашки; свёрнуто — первые четыре и «ещё N»,
-// щелчок раскрывает все теги целиком, «свернуть» — обратно. Щелчок по «ещё» не открывает сделку и не тянет карточку
+// щелчок раскрывает все теги целиком, «свернуть» — обратно. Щелчок по «ещё» не открывает сделку; перенос с этой кнопки разрешён
 const CARD_TAGS = 4;
-function CardTags({ tags, colors }) {
+function CardTags({ tags, colors, wasDragged }) {
   const [open, setOpen] = useState(false);
   const shown = open ? tags : tags.slice(0, CARD_TAGS);
   const stop = event => event.stopPropagation();
@@ -110,10 +112,10 @@ function CardTags({ tags, colors }) {
           type="button"
           className="card-extra-tags"
           aria-expanded={open}
-          onPointerDown={stop}
           onKeyDown={stop}
           onClick={event => {
             stop(event);
+            if (wasDragged?.()) return;
             setOpen(v => !v);
           }}
         >
@@ -165,9 +167,9 @@ function DealCard({
         0: chat.count,
         1: waitText(chat.oldest),
       })}
-      onPointerDown={event => event.stopPropagation()}
       onClick={event => {
         event.stopPropagation();
+        if (wasDragged?.()) return;
         if (onSelect) onSelect(deal.id);
         else onChat({ deal_id: deal.id, channel: chat.channel });
       }}
@@ -203,7 +205,7 @@ function DealCard({
     if (key === 'price') return <b className="card-amount">{money(deal.price)}</b>;
     if (key === 'owner') return <span className="card-owner-name">{deal.owner_name || t('Без ответственного')}</span>;
     if (key === 'source') return <span className="card-source">{deal.source || t('Без источника')}</span>;
-    if (key === 'tags') return tags.length ? <CardTags tags={tags} colors={tagColors} /> : null;
+    if (key === 'tags') return tags.length ? <CardTags tags={tags} colors={tagColors} wasDragged={wasDragged} /> : null;
     if (key === 'task')
       return (
         // щелчок по счётчику — панель сделки справа внизу, карточка при этом не открывается
@@ -218,9 +220,9 @@ function DealCard({
                 data-quick-deal
                 title={item.title}
                 aria-label={t('Задачи сделки: {0}', { 0: item.title || item.label })}
-                onPointerDown={event => event.stopPropagation()}
                 onClick={event => {
                   event.stopPropagation();
+                  if (wasDragged?.()) return;
                   // в режиме массовых действий кнопка только выбирает карточку
                   if (onSelect) onSelect(deal.id);
                   else onTasks(deal.id, item.kind);

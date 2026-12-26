@@ -1,4 +1,6 @@
 // today CRM: перенос карточек на доске мышкой — тактильно и с местом между карточками.
+// Изменено в форке «engraving CRM» (на основе today CRM, AGPL-3.0-only): перенос начинается с любой точки карточки,
+// включая кнопки счётчиков задач, значок чата и «ещё N» у тегов; щелчок по кнопке без движения работает как раньше.
 // Карточка «поднимается» (копия под курсором с тенью и наклоном), соседи плавно раздвигаются (FLIP),
 // на месте вставки — заглушка; после отпускания копия мягко садится в заглушку. Esc отменяет перенос.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -258,7 +260,7 @@ export function useBoardDrag({ onDrop }) {
   }, []);
   const onPointerDown = useCallback((e, deal, stageIndex) => {
     if (e.button !== 0 || e.pointerType !== 'mouse') return;
-    if (e.target.closest('a,button:not(.deal-card),input,select,textarea')) return;
+    if (e.target.closest('a,input,select,textarea')) return;
     const card = e.currentTarget,
       r = card.getBoundingClientRect();
     state.current = {

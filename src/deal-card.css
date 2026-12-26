@@ -1,3 +1,5 @@
+/* Изменено в форке «engraving CRM» (на основе today CRM, AGPL-3.0-only): стили захвата пустого места доски
+   (см. src/board-pan.js) */
 .deal-card .card-source {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -398,6 +400,15 @@ body.board-dragging #root {
 }
 .board {
   padding: 0 var(--space-16);
+}
+/* Форк «engraving CRM»: захват пустого места доски — прокрутка по горизонтали (см. board-pan.js) */
+.board .column-head,
+.board .column-empty {
+  cursor: grab;
+}
+body.board-panning {
+  cursor: grabbing;
+  user-select: none;
 }
 /* колонка доски 300 px (было 260): в строку карточки помещается больше тегов */
 .column {

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Изменено в форке «engraving CRM» (на основе today CRM, AGPL-3.0-only): путь к сиду берётся через fileURLToPath,
+// чтобы автотесты запускались на Windows (в исходной версии путь с пробелами и диском через URL.pathname не работал).
 // today CRM: сервер для автотестов интерфейса (Playwright). Каждый запуск — свежая демо-база во временной папке
 // и тестовый администратор с известным паролем. Только вымышленные данные.
 //   node scripts/e2e-server.mjs <порт>
@@ -6,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { randomBytes, scryptSync } from 'node:crypto';
 import { mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { E2E_THEME_USER, E2E_USER } from './e2e-user.mjs';
 import { e2eDbPath, e2eFolder } from './e2e-paths.mjs';
 
@@ -14,9 +17,13 @@ const folder = e2eFolder(port);
 rmSync(folder, { recursive: true, force: true });
 mkdirSync(folder, { recursive: true });
 const dbPath = e2eDbPath(port);
-const seeded = spawnSync(process.execPath, [new URL('./seed-reports-demo.mjs', import.meta.url).pathname, dbPath], {
-  stdio: ['ignore', 'ignore', 'inherit'],
-});
+const seeded = spawnSync(
+  process.execPath,
+  [fileURLToPath(new URL('./seed-reports-demo.mjs', import.meta.url)), dbPath],
+  {
+    stdio: ['ignore', 'ignore', 'inherit'],
+  },
+);
 if (seeded.status !== 0) {
   console.error('Демо-база для автотестов не создана');
   process.exit(1);

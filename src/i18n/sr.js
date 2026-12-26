@@ -1,3 +1,4 @@
+// Изменено в форке «engraving CRM» (на основе today CRM, AGPL-3.0-only): перевод пометки изменённой версии в разделе «Поддержать проект».
 // today CRM: сербский интерфейс, латиница с č ć ž š đ. Ключ — русская строка, значение — перевод (src/i18n.js)
 export default {
   'Создать заявку': 'Napravi zahtev',
@@ -1750,6 +1751,8 @@ export default {
   'Под подозрением:': 'Sumnjivi:',
   Поддержать: 'Podrži',
   'Поддержать проект': 'Podrži projekat',
+  'Изменённая версия на основе today CRM (форк «engraving CRM»): доска дополнена переносом карточки за любое место и панорамой холста мышью.':
+    'Izmenjena verzija zasnovana na today CRM (fork „engraving CRM“): tabla ima prevlačenje kartice sa bilo kog mesta i pomeranje platna mišem.',
   'Поддержать развитие проекта': 'Podrži razvoj projekta',
   'Подключаем…': 'Povezujemo…',
   'Подключайте сайт, автоматизации и внешние сервисы через API и webhooks.':

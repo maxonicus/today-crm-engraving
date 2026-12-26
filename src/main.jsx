@@ -1,3 +1,5 @@
+// Изменено в форке «engraving CRM» (на основе today CRM, AGPL-3.0-only): подключена панорама холста доски мышью
+// (src/board-pan.js, стили — src/deal-card.css).
 import { quiet } from './quiet.js';
 import { money } from './money.js';
 import { t as tr, intlLocale, tn } from './i18n.js';
@@ -40,6 +42,7 @@ import { entityNoun } from './entity-noun.js';
 import EntityFilter, { emptyEntityFilter } from './EntityFilter.jsx';
 import todayLogo from './assets/today-favicon.svg';
 import { useBoardDrag, positionBetween } from './board-drag.js';
+import { useBoardPan } from './board-pan.js';
 import { dealParams } from './deal-query.js';
 import { useDealBoard, BOARD_PAGE } from './deal-data.js';
 import SearchSuggest from './SearchSuggest.jsx';
@@ -917,6 +920,8 @@ function App() {
     }
   };
   const boardDrag = useBoardDrag({ onDrop: dropDealAt });
+  // Форк «engraving CRM»: захват пустого места доски — прокрутка по горизонтали, как в amoCRM
+  useBoardPan();
   // напоминания о задачах в браузере — по уже загруженным задачам, без лишних запросов к серверу
   useTaskReminders({
     tasks,
